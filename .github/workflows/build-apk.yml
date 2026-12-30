@@ -10,6 +10,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 17}
       - run: echo "legacy-peer-deps=true" > .npmrc
+      - run: echo "legacy-peer-deps=true" > .npmrc
       - run: npm install
       - run: npm install react-native-vlc-media-player@1.0.98
       - run: npx expo install react react-native react-native-webview react-native-safe-area-context expo-document-picker expo-screen-orientation expo-keep-awake expo-sharing expo-media-library expo-video-thumbnails expo-brightness
