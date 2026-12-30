@@ -1,0 +1,1 @@
+{"expo":{"name":"M Video Player","slug":"m-video-player","version":"1.0.0.2","orientation":"default","userInterfaceStyle":"light","backgroundColor":"#f5f6fb","newArchEnabled":false,"plugins":["react-native-vlc-media-player",["expo-media-library",{"granularPermissions":["video"]}]],"android":{"package":"com.mtech.mvideoplayer","versionCode":3,"permissions":["VIBRATE"]}}}

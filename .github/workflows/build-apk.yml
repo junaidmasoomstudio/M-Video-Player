@@ -1,0 +1,23 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - run: npm install
+      - run: npx expo install react react-native react-native-webview react-native-safe-area-context expo-document-picker expo-screen-orientation expo-keep-awake expo-sharing expo-media-library expo-video-thumbnails expo-brightness
+      - run: npm install react-native-vlc-media-player@1.0.98 --legacy-peer-deps
+      - run: |
+          find node_modules/react-native-vlc-media-player/android -name ReactVlcPlayerView.java -exec sed -i -E 's/new Media\(libvlc, *uriString\)/new Media(libvlc, Uri.parse(uriString))/' {} +
+      - run: node -e "const f=require('fs');f.writeFileSync('html.js','export default '+JSON.stringify(f.readFileSync('index.html','utf8')))"
+      - run: npx expo prebuild -p android --no-install
+      - run: cd android && ./gradlew assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: M-Video-Player-APK
+          path: android/app/build/outputs/apk/release/app-release.apk
